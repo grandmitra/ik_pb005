@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instruksi Kerja - SOP Seleksi Supplier</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2c5530;
+            --secondary: #4a7c59;
+            --accent: #e67e22;
+            --light: #f8f9fa;
+            --dark: #2c3e50;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            background: white;
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            border: 1px solid #ddd;
+            padding: 20px;
+            background: white;
+        }
+        
+        /* Header Styles */
+        .header-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+            border: 1px solid #ddd;
+        }
+        
+        .header-table td {
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            vertical-align: top;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo {
+            height: 50px;
+            width: auto;
+        }
+        
+        .header-text {
+            flex: 1;
+        }
+        
+        .header-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .header-subtitle {
+            font-size: 14px;
+            color: var(--secondary);
+            font-weight: 500;
+        }
+        
+        .doc-info {
+            font-size: 12px;
+            color: #666;
+        }
+        
+        /* Section Styles */
+        .section {
+            margin-bottom: 30px;
+            border: 1px solid #ddd;
+        }
+        
+        .section-title {
+            background: #f0f0f0;
+            padding: 10px 15px;
+            font-weight: bold;
+            border-bottom: 1px solid #ddd;
+            color: var(--primary);
+        }
+        
+        .section-content {
+            padding: 15px;
+        }
+        
+        .content-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+        }
+        
+        .content-table td {
+            padding: 8px 10px;
+            border: 1px solid #ddd;
+            vertical-align: top;
+        }
+        
+        .content-table th {
+            padding: 10px;
+            border: 1px solid #ddd;
+            background: #f5f5f5;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        .instruction-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        
+        .instruction-table th {
+            background: var(--primary);
+            color: white;
+            padding: 12px 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        .instruction-table td {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            vertical-align: top;
+        }
+        
+        .instruction-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        .step-number {
+            background: var(--primary);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 10px;
+            flex-shrink: 0;
+            font-size: 14px;
+        }
+        
+        .step-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .step-title {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 16px;
+        }
+        
+        .tool-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+        
+        .tool-item i {
+            color: var(--secondary);
+            width: 20px;
+        }
+        
+        .content-box {
+            background: #f9f9f9;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 10px 0;
+            border-left: 3px solid var(--secondary);
+            font-size: 14px;
+        }
+        
+        .content-box.warning {
+            border-left-color: var(--warning);
+            background: #fff9e6;
+        }
+        
+        .content-box.important {
+            border-left-color: var(--accent);
+            background: #fff4e6;
+        }
+        
+        .checklist {
+            margin: 10px 0;
+        }
+        
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+        
+        .checklist-item i {
+            color: var(--success);
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+        
+        /* Print Button */
+        .print-button-container {
+            text-align: center;
+            margin: 30px 0 20px;
+        }
+        
+        .print-button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 3px 5px rgba(0,0,0,0.2);
+        }
+        
+        .print-button:hover {
+            background-color: var(--secondary);
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            color: #666;
+            font-size: 12px;
+            border-top: 1px solid #ddd;
+        }
+        
+        /* Print Styles */
+        @media print {
+            body {
+                padding: 0;
+                background: white;
+            }
+            
+            .container {
+                border: none;
+                padding: 0;
+                box-shadow: none;
+            }
+            
+            .print-button-container {
+                display: none;
+            }
+            
+            .section {
+                page-break-inside: avoid;
+            }
+            
+            .section-title {
+                background: #f0f0f0 !important;
+                -webkit-print-color-adjust: exact;
+            }
+            
+            .instruction-table th {
+                background: var(--primary) !important;
+                color: white !important;
+                -webkit-print-color-adjust: exact;
+            }
+            
+            .content-box {
+                background: #f9f9f9 !important;
+                -webkit-print-color-adjust: exact;
+            }
+            
+            .content-box.warning {
+                background: #fff9e6 !important;
+                -webkit-print-color-adjust: exact;
+            }
+            
+            .content-box.important {
+                background: #fff4e6 !important;
+                -webkit-print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <table class="header-table">
+            <tr>
+                <td colspan="2">
+                    <div class="logo-container">
+                        <img src="https://grandmitra.com/wp-content/uploads/2024/09/gm-1536x328.png" alt="GrandMitra Logo" class="logo">
+                        <div class="header-text">
+                            <div class="header-title">INSTRUKSI KERJA (IK)</div>
+                            <div class="header-subtitle">SELEKSI SUPPLIER - RETAIL BAHAN BANGUNAN</div>
+                        </div>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td width="50%">
+                    <div class="doc-info"><strong>No. Dokumen:</strong> SOP-PB-005-IK</div>
+                    <div class="doc-info"><strong>Tgl Berlaku:</strong> 1 Januari 2026</div>
+                </td>
+                <td width="50%">
+                    <div class="doc-info"><strong>Revisi:</strong> 01</div>
+                    <div class="doc-info"><strong>Halaman:</strong> 1/1</div>
+                </td>
+            </tr>
+        </table>
+
+        <!-- PENDAHULUAN SECTION -->
+        <div class="section">
+            <div class="section-title">## PENDAHULUAN</div>
+            <div class="section-content">
+                <p>Dokumen Instruksi Kerja (IK) ini berisi panduan langkah demi langkah untuk melaksanakan proses seleksi supplier sesuai dengan SOP yang telah ditetapkan. IK ini bertujuan memastikan konsistensi dan kualitas dalam proses seleksi supplier.</p>
+                
+                <div class="content-box important">
+                    <p><i class="fas fa-exclamation-circle"></i> <strong>Penting:</strong> Semua tahapan harus didokumentasikan menggunakan form yang sesuai dan disimpan dalam arsip supplier management.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ALUR PROSES SECTION -->
+        <div class="section">
+            <div class="section-title">## INSTRUKSI KERJA DETAIL</div>
+            <div class="section-content">
+                <table class="instruction-table">
+                    <thead>
+                        <tr>
+                            <th width="10%">Langkah</th>
+                            <th width="25%">Aktivitas</th>
+                            <th width="35%">Instruksi Kerja Detail</th>
+                            <th width="15%">Tools/Form</th>
+                            <th width="15%">Penanggung Jawab</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Step 1 -->
+                        <tr>
+                            <td><strong>1</strong></td>
+                            <td><strong>Identifikasi Kebutuhan</strong></td>
+                            <td>
+                                <div class="checklist">
+                                    <div class="checklist-item">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span>Terima permintaan kebutuhan produk dari departemen terkait</span>
+                                    </div>
+                                    <div class="checklist-item">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span>Verifikasi spesifikasi teknis dan kuantitas yang dibutuhkan</span>
+                                    </div>
+                                    <div class="checklist-item">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span>Analisis stok current dan lead time yang diperlukan</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="tool-item">
+                                    <i class="fas fa-file-alt"></i>
+                                    <span>Form Permintaan Barang</span>
+                                </div>
+                                <div class="tool-item">
+                                    <i class="fas fa-chart-line"></i>
+                                    <span>Laporan Stok</span>
+                                </div>
+                            </td>
+                            <td>Staf Pembelian</td>
+                        </tr>
+
+                        <!-- Step 2 -->
+                        <tr>
+                            <td><strong>2</strong></td>
+                            <td><strong>Pencarian Calon Supplier</strong></td>
+                            <td>
+                                <div class="checklist">
+                                    <div class="checklist-item">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span>Lakukan riset pasar melalui database supplier existing</span>
+                                    </div>
+                                    <div class="checklist-item">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span>Cari referensi dari asosiasi industri dan trade show</span>
+                                    </div>
+                                    <div class="checklist-item">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span>Gunakan platform online sourcing terpercaya</span>
+                                    </div>
+                                    <div class="checklist-item">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span>Kumpulkan minimal 3-5 calon supplier potensial</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="tool-item">
+                                    <i class="fas fa-database"></i>
+                                    <span>Database Supplier</span>
+                                </div>
+                                <div class="tool-item">
+                                    <i class="fas fa-search"></i>
+                                    <span>Platform Sourcing</span>
+                                </div>
+                            </td>
+                            <td>Staf Pembelian</td>
+                        </tr>
+
+                        <!-- Step 3 -->
+                        <tr>
+                            <td><strong>3</strong></td>
+                            <td><strong>Pra-Kualifikasi Supplier</strong></td>
+                            <td>
+                                <div class="checklist">
+                                    <div class="checklist-item">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span>Verifikasi legalitas perusahaan (SIUP, TDP, NPWP)</span>
+                                    </div>
+                                    <div class="checklist-item">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span>Periksa pengalaman minimal 3 tahun di industri</span>
+                                    </div>
+                                    <div class="checklist-item">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span>Evaluasi kapasitas produksi dan fasilitas</span>
+                                    </div>
+                                    <div class="checklist-item">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span>Minta dan verifikasi referensi dari klien sebelumnya</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="tool-item">
+                                    <i class="fas fa-clipboard-check"></i>
+                                    <span>FORM-PB-002</span>
+                                </div>
+                                <div class="tool-item">
+                                    <i class="fas fa-file-contract"></i>
+                                    <span>Dokumen Legal</span>
+                                </div>
+                            </td>
+                            <td>Staf Pembelian</td>
+                        </tr>
+
+                        <!-- Step 4 -->
+                        <tr>
+                            <td><strong>4</strong></td>
+                            <td><strong>Permintaan Penawaran (RFQ)</strong></td>
+                            <td>
+                                <div class="checklist">
+                                    <div class="checklist-item">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span>Siapkan dokumen RFQ dengan spesifikasi lengkap</span>
+                                    </div>
+                                    <div class="checklist-item">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span>Kirim RFQ ke supplier yang lolos pra-kualifikasi</span>
+                                    </div>
+                                    <div class="checklist-item">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span>Berikan waktu respon 5-7 hari kerja</span>
+                                    </div>
+                                    <div class="checklist-item">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span>Pastikan semua syarat dan ketentuan jelas</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="tool-item">
+                                    <i class="fas fa-file-invoice"></i>
+                                    <span>FORM-PB-001</span>
+                                </div>
+                                <div class="tool-item">
+                                    <i class="fas fa-envelope"></i>
+                                    <span>Email Template</span>
+                                </div>
+                            </td>
+                            <td>Staf Pembelian</td>
+                        </tr>
+
+                        <!-- Step 5 -->
+                        <tr>
+                            <td><strong>5</strong></td>
+                            <td><strong>Evaluasi Penawaran</strong></td>
+                            <td>
+                                <div class="checklist">
+                                    <div class="checklist-item">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span>Kumpulkan semua penawaran yang masuk</span>
+                                    </div>
+                                    <div class="checklist-item">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span>Lakukan scoring berdasarkan kriteria yang ditetapkan</span>
+                                    </div>
+                                    <div class="checklist-item">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span>Analisis harga, syarat pembayaran, dan ketentuan</span>
+                                    </div>
+                                    <div class="checklist-item">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span>Buat perbandingan analisis (comparison matrix)</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="tool-item">
+                                    <i class="fas fa-chart-bar"></i>
+                                    <span>FORM-PB-003</span>
+                                </div>
+                                <div class="tool-item">
+                                    <i class="fas fa-table"></i>
+                                    <span>Comparison Matrix</span>
+                                </div>
+                            </td>
+                            <td>Staf Pembelian<br>Manager Pembelian</td>
+                        </tr>
+
+                        <!-- Step 6 -->
+                        <tr>
+                            <td><strong>6</strong></td>
+                            <td><strong>Kunjungan dan Audit Supplier</strong></td>
+                            <td>
+                                <div class="checklist">
+                                    <div class="checklist-item">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span>Jadwalkan kunjungan ke 2-3 supplier terbaik</span>
+                                    </div>
+                                    <div class="checklist-item">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span>Periksa fasilitas produksi dan gudang</span>
+                                    </div>
+                                    <div class="checklist-item">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span>Evaluasi sistem kualitas dan prosedur kerja</span>
+                                    </div>
+                                    <div class="checklist-item">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span>Verifikasi kapasitas dan kemampuan teknis</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="tool-item">
+                                    <i class="fas fa-building"></i>
+                                    <span>FORM-PB-004</span>
+                                </div>
+                                <div class="tool-item">
+                                    <i class="fas fa-camera"></i>
+                                    <span>Documentation Tools</span>
+                                </div>
+                            </td>
+                            <td>Tim Audit<br>Manager Pembelian</td>
+                        </tr>
+
+                        <!-- Step 7 -->
+                        <tr>
+                            <td><strong>7</strong></td>
+                            <td><strong>Penilaian Akhir dan Seleksi</strong></td>
+                            <td>
+                                <div class="checklist">
+                                    <div class="checklist-item">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span>Hitung total skor berdasarkan bobot kriteria</span>
+                                    </div>
+                                    <div class="checklist-item">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span>Susun rekomendasi supplier terpilih</span>
+                                    </div>
+                                    <div class="checklist-item">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span>Presentasi hasil evaluasi ke Manager Pembelian</span>
+                                    </div>
+                                    <div class="checklist-item">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span>Dapatkan persetujuan final</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="tool-item">
+                                    <i class="fas fa-calculator"></i>
+                                    <span>Scoring Sheet</span>
+                                </div>
+                                <div class="tool-item">
+                                    <i class="fas fa-file-signature"></i>
+                                    <span>Form Persetujuan</span>
+                                </div>
+                            </td>
+                            <td>Staf Pembelian<br>Manager Pembelian</td>
+                        </tr>
+
+                        <!-- Step 8 -->
+                        <tr>
+                            <td><strong>8</strong></td>
+                            <td><strong>Kontrak dan Implementasi</strong></td>
+                            <td>
+                                <div class="checklist">
+                                    <div class="checklist-item">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span>Siapkan draft kontrak kerjasama</span>
+                                    </div>
+                                    <div class="checklist-item">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span>Negosiasi terms and conditions final</span>
+                                    </div>
+                                    <div class="checklist-item">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span>Tandatangani kontrak oleh kedua belah pihak</span>
+                                    </div>
+                                    <div class="checklist-item">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span>Input data supplier ke sistem</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="tool-item">
+                                    <i class="fas fa-file-contract"></i>
+                                    <span>Template Kontrak</span>
+                                </div>
+                                <div class="tool-item">
+                                    <i class="fas fa-database"></i>
+                                    <span>Sistem Procurement</span>
+                                </div>
+                            </td>
+                            <td>Manager Pembelian<br>Finance</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- KRITERIA PENILAIAN SECTION -->
+        <div class="section">
+            <div class="section-title">## KRITERIA PENILAIAN DETAIL</div>
+            <div class="section-content">
+                <div class="content-box">
+                    <h3 style="color: var(--primary); margin-bottom: 15px;">Petunjuk Scoring (Skala 1-10):</h3>
+                    
+                    <table class="content-table">
+                        <thead>
+                            <tr>
+                                <th>Skor</th>
+                                <th>Kategori</th>
+                                <th>Deskripsi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>9-10</strong></td>
+                                <td>Excellent</td>
+                                <td>Sangat melebihi ekspektasi, benchmark industri</td>
+                            </tr>
+                            <tr>
+                                <td><strong>7-8</strong></td>
+                                <td>Good</td>
+                                <td>Melebihi ekspektasi, konsisten baik</td>
+                            </tr>
+                            <tr>
+                                <td><strong>5-6</strong></td>
+                                <td>Average</td>
+                                <td>Memenuhi ekspektasi minimum</td>
+                            </tr>
+                            <tr>
+                                <td><strong>3-4</strong></td>
+                                <td>Poor</td>
+                                <td>Di bawah ekspektasi, perlu perbaikan</td>
+                            </tr>
+                            <tr>
+                                <td><strong>1-2</strong></td>
+                                <td>Unacceptable</td>
+                                <td>Tidak memenuhi standar, reject</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="content-box warning">
+                    <p><i class="fas fa-calculator"></i> <strong>Rumus Penilaian Akhir:</strong></p>
+                    <p><strong>Total Score = (Kualitas × 30%) + (Harga × 25%) + (Ketepatan Waktu × 20%) + (Kapabilitas Teknis × 15%) + (Layanan × 10%)</strong></p>
+                    <p><strong>Supplier LOLOS jika Total Score ≥ 8.0</strong></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- DOKUMEN DAN TEMPLATE SECTION -->
+        <div class="section">
+            <div class="section-title">## DOKUMEN DAN TEMPLATE</div>
+            <div class="section-content">
+                <table class="content-table">
+                    <thead>
+                        <tr>
+                            <th>Kode Form</th>
+                            <th>Nama Form</th>
+                            <th>Digunakan Pada Langkah</th>
+                            <th>Penanggung Jawab Pengisian</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>FORM-PB-001</strong></td>
+                            <td>Request For Quotation (RFQ)</td>
+                            <td>Langkah 4</td>
+                            <td>Staf Pembelian</td>
+                        </tr>
+                        <tr>
+                            <td><strong>FORM-PB-002</strong></td>
+                            <td>Checklist Pra-Kualifikasi Supplier</td>
+                            <td>Langkah 3</td>
+                            <td>Staf Pembelian</td>
+                        </tr>
+                        <tr>
+                            <td><strong>FORM-PB-003</strong></td>
+                            <td>Formulir Evaluasi dan Scoring Supplier</td>
+                            <td>Langkah 5 & 7</td>
+                            <td>Staf Pembelian</td>
+                        </tr>
+                        <tr>
+                            <td><strong>FORM-PB-004</strong></td>
+                            <td>Laporan Kunjungan dan Audit Supplier</td>
+                            <td>Langkah 6</td>
+                            <td>Tim Audit</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="content-box important">
+                    <p><i class="fas fa-archive"></i> <strong>Arsip Dokumen:</strong></p>
+                    <ul>
+                        <li>Simpan semua dokumen proses seleksi dalam folder supplier management</li>
+                        <li>Retensi dokumen: 3 tahun untuk supplier terpilih, 1 tahun untuk yang tidak terpilih</li>
+                        <li>Backup digital di cloud storage dengan akses terbatas</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Print Button -->
+        <div class="print-button-container">
+            <button class="print-button" onclick="window.print()">
+                <i class="fas fa-print"></i>
+                Cetak Instruksi Kerja
+            </button>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 GrandMitra - Supermarket Bahan Bangunan. All rights reserved.</p>
+            <p>Dokumen SOP-PB-005-IK | Revisi: 01 | Berlaku sejak: 1 Januari 2026</p>
+        </footer>
+    </div>
+
+    <script>
+        // Fungsi untuk mencetak dokumen
+        function printDocument() {
+            window.print();
+        }
+        
+        // Tambahkan event listener untuk tombol cetak
+        document.addEventListener('DOMContentLoaded', function() {
+            const printButton = document.querySelector('.print-button');
+            if (printButton) {
+                printButton.addEventListener('click', printDocument);
+            }
+        });
+    </script>
+</body>
+</html>
